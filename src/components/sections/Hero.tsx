@@ -45,7 +45,7 @@ export function Hero() {
             animate="visible"
             custom={0}
           >
-            <Eyebrow>{BRAND.name}</Eyebrow>
+            <Eyebrow normal>{BRAND.name}</Eyebrow>
           </motion.div>
 
           <motion.h1
@@ -66,9 +66,9 @@ export function Hero() {
             custom={2}
             className="mt-7 max-w-2xl text-body-lg text-text-body text-pretty md:text-xl"
           >
-            의료 컨설팅, 헬스케어 네트워크, 운동처방 프로토콜
-            그리고 디지털 헬스케어를 하나의 전략으로 연결하여
-            병원·제약·헬스케어 기업의 다음 단계를 설계합니다.
+            AdO Connected는 의료 컨설팅과 헬스케어 네트워크, 웰니스 프로토콜,
+            디지털 헬스케어 솔루션을 하나의 통합 전략으로 연결하여
+            의료 산업의 새로운 성장 방향을 제시합니다.
           </motion.p>
 
           <motion.div

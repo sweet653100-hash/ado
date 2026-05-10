@@ -80,16 +80,23 @@ const config: Config = {
       // Typography 시스템 - 프리미엄 기업 사이트
       fontFamily: {
         sans: [
-          'var(--font-inter)',
+          'Pretendard',
           '-apple-system',
           'BlinkMacSystemFont',
+          'system-ui',
+          'Roboto',
+          'Helvetica Neue',
           'Segoe UI',
+          'Apple SD Gothic Neo',
+          'Noto Sans KR',
+          'Malgun Gothic',
           'sans-serif',
         ],
         display: [
-          'var(--font-inter)',
+          'Pretendard',
           '-apple-system',
           'BlinkMacSystemFont',
+          'system-ui',
           'sans-serif',
         ],
       },
