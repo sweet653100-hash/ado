@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   AdO Connected — Global Design Tokens
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --color-navy: 11 31 58;          /* #0B1F3A */
+    --color-teal: 23 190 187;        /* #17BEBB */
+    --color-background: 248 250 252; /* #F8FAFC */
+    --color-text-dark: 31 41 55;     /* #1F2937 */
+    --color-surface: 255 255 255;    /* #FFFFFF */
+
+    /* Layout */
+    --container-max: 1440px;
+    --header-height: 72px;
+    --header-height-lg: 80px;
+
+    /* Easing */
+    --ease-premium: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Reset 보강 */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    @apply bg-background text-text-dark font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    font-variant-ligatures: common-ligatures;
+    min-height: 100vh;
+  }
+
+  /* Typography Hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-navy-800;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  p {
+    @apply text-text-body;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: rgb(var(--color-navy));
+    color: rgb(var(--color-surface));
+  }
+
+  /* Focus ring - accessibility 우선 */
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal-500 ring-offset-2 ring-offset-background;
+  }
+
+  /* Scrollbar - subtle */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 31, 58, 0.15);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 31, 58, 0.3);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+/* ==========================================================================
+   Component Utilities
+   ========================================================================== */
+
+@layer components {
+  /* Section wrapper - 일관된 vertical rhythm */
+  .section {
+    @apply py-20 md:py-24 lg:py-section-y-lg;
+  }
+
+  .section-sm {
+    @apply py-14 md:py-18 lg:py-22;
+  }
+
+  /* Eyebrow label - 섹션 위 작은 라벨 */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-eyebrow uppercase text-teal-700;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block w-6 h-px bg-teal-500;
+  }
+
+  /* Premium link underline */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 right-0 -bottom-0.5 h-px bg-current opacity-0 transition-all duration-300;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .link-underline:hover::after {
+    @apply opacity-60;
+    transform: scaleX(1);
+  }
+
+  /* Glass surface - 헤더 등에 사용 */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* Hairline border - 프리미엄 디테일 */
+  .hairline {
+    @apply border-navy-100;
+  }
+
+  .hairline-t { @apply border-t hairline; }
+  .hairline-b { @apply border-b hairline; }
+  .hairline-r { @apply border-r hairline; }
+  .hairline-l { @apply border-l hairline; }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@layer utilities {
+  /* Text balance - 헤드라인 줄바꿈 자연스럽게 */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Gradient text - 강조용 */
+  .text-gradient-navy {
+    background: linear-gradient(135deg, #0B1F3A 0%, #34538C 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #0B1F3A 0%, #17BEBB 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* No-scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
